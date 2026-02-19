@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Booking System</title><style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+    }
+
+    header {
+        background: #2e7d32;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #2e7d32;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1b5e20;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .success {
+        background: #e8f5e9;
+        padding: 15px;
+        border-radius: 10px;
+    }
+</style>
+
+</head><body><header>🚕 Auto Booking System Website</header><div class="container"><!-- Driver Panel -->
+<div class="card">
+    <h2>Driver Panel</h2>
+    <input type="text" id="driverName" placeholder="Driver Name">
+    <input type="text" id="driverPhone" placeholder="Phone Number">
+    <input type="text" id="autoNumber" placeholder="Auto Number">
+    <button onclick="saveDriver()">Save Driver Details</button>
+</div>
+
+<!-- Customer Panel -->
+<div class="card">
+    <h2>Customer Booking</h2>
+    <input type="text" id="passengerName" placeholder="Passenger Name">
+    <input type="text" id="groceryDetails" placeholder="Grocery Details">
+
+    <select id="weight">
+        <option>Under 10kg</option>
+        <option>10-20kg</option>
+        <option>20-50kg</option>
+        <option>Over 50kg</option>
+    </select>
+
+    <input type="text" id="from" placeholder="From Location">
+    <input type="text" id="to" placeholder="To Location">
+    <input type="text" id="to2" placeholder="Second Drop (Optional)">
+
+    <button onclick="confirmBooking()">Confirm Booking</button>
+</div>
+
+<!-- Confirmation Box -->
+<div class="card hidden" id="confirmationBox">
+    <h2>Booking Confirmation</h2>
+    <div class="success" id="confirmationText"></div>
+</div>
+
+</div><script>
+
+let driver = {};
+
+function saveDriver() {
+    driver.name = document.getElementById("driverName").value;
+    driver.phone = document.getElementById("driverPhone").value;
+    driver.auto = document.getElementById("autoNumber").value;
+
+    alert("Driver Details Saved Successfully!");
+}
+
+function confirmBooking() {
+
+    let passenger = document.getElementById("passengerName").value;
+    let grocery = document.getElementById("groceryDetails").value;
+    let weight = document.getElementById("weight").value;
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+    let to2 = document.getElementById("to2").value;
+
+    if(passenger === "" || grocery === "" || from === "" || to === ""){
+        alert("Please Fill Required Fields");
+        return;
+    }
+
+    document.getElementById("confirmationBox").classList.remove("hidden");
+
+    document.getElementById("confirmationText").innerHTML = `
+        <b>🚕 Driver Details</b><br>
+        Name: ${driver.name || "Not Set"}<br>
+        Phone: ${driver.phone || "Not Set"}<br>
+        Auto Number: ${driver.auto || "Not Set"}<br><br>
+
+        <b>🧍 Passenger Details</b><br>
+        Name: ${passenger}<br>
+        Grocery: ${grocery}<br>
+        Weight: ${weight}<br>
+        From: ${from}<br>
+        To: ${to}<br>
+        Second Drop: ${to2 || "None"}
+    `;
+}
+
+</script></body>
+</html>
